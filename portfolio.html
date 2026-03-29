@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishnajith K | AI & Data Science Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #673de6; /* Hostinger-style Purple */
+            --brand-secondary: #00d1ff;
+            --surface: #ffffff;
+            --bg-light: #f5f7ff;
+            --text-dark: #111827;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+            --radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--surface);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 8%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--brand-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--brand-primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 160px 8% 100px;
+            text-align: center;
+            background: radial-gradient(circle at top right, #e0e7ff 0%, #ffffff 40%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: var(--brand-primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--brand-primary);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(103, 61, 230, 0.39);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #5632c7;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-light);
+        }
+
+        /* --- Content Sections --- */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Grid Layouts --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--brand-primary);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: var(--bg-light);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Achievements / Stats --- */
+        .stats-bar {
+            background: var(--brand-primary);
+            color: white;
+            padding: 60px 8%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 80px;
+        }
+
+        .stat-item text-align: center;
+
+        .stat-item h4 { font-size: 2.5rem; }
+        .stat-item p { opacity: 0.8; font-size: 0.9rem; }
+
+        /* --- Footer --- */
+        footer {
+            background: #0d1117;
+            color: white;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        footer p { opacity: 0.6; font-size: 0.9rem; margin-top: 20px;}
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero { padding-top: 120px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            KRISHNAJITH
+        </a>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <span class="hero-badge">AI & Data Science Student</span>
+        <h1>Building the <span>Future of Data</span> with Precision.</h1>
+        <p>I specialize in Python-driven Machine Learning, Intelligent Hardware Control, and building high-performance digital solutions in Kannur, Kerala.</p>
+        <div class="cta-group">
+            <a href="#projects" class="btn btn-primary">See My Work</a>
+            <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        </div>
+    </header>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>Technical Core</h2>
+            <p>Tools and technologies I use to build smart systems.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Machine Learning</h3>
+                <p>Applying statistical models and predictive analysis to real-world datasets.</p>
+                <div class="tag-container">
+                    <span class="tag">Python</span>
+                    <span class="tag">Data Analysis</span>
+                    <span class="tag">AI Concepts</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>System Control</h3>
+                <p>Designing hardware-software interfaces for smart environment management.</p>
+                <div class="tag-container">
+                    <span class="tag">C Programming</span>
+                    <span class="tag">Microcontrollers</span>
+                    <span class="tag">IoT</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Web Experience</h3>
+                <p>Creating responsive, modern interfaces focused on clean user experiences.</p>
+                <div class="tag-container">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">Responsive UI</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <h4>99%</h4>
+                <p>Efficiency Aim</p>
+            </div>
+            <div class="stat-item">
+                <h4>10+</h4>
+                <p>Academic Projects</p>
+            </div>
+            <div class="stat-item">
+                <h4>100%</h4>
+                <p>Commitment</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2>Project Showcase</h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Temperature Fan Control</h3>
+                <p>A smart system that dynamically controls fan speeds based on real-time ambient data.</p>
+                <a href="#" style="color: var(--brand-primary); font-weight: 700; text-decoration: none; margin-top: 15px; display: inline-block;">Learn More →</a>
+            </div>
+            <div class="card">
+                <h3>Horizon Portfolio</h3>
+                <p>This premium portfolio layout optimized for performance and professional branding.</p>
+                <a href="#" style="color: var(--brand-primary); font-weight: 700; text-decoration: none; margin-top: 15px; display: inline-block;">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--bg-light); border-radius: 24px; margin: 0 8% 80px; text-align: center;">
+        <h2>Ready to collaborate?</h2>
+        <p style="margin: 10px 0 30px;">Get in touch via email or phone for internships and project work.</p>
+        <p><strong>Email:</strong> krishnajithk882@gmail.com</p>
+        <p><strong>Phone:</strong> +91 7012963581</p>
+        <br>
+        <a href="mailto:krishnajithk882@gmail.com" class="btn btn-primary">Send Email Now</a>
+    </section>
+
+    <footer>
+        <div class="logo" style="color: white; justify-content: center; margin-bottom: 20px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            KRISHNAJITH
+        </div>
+        <p>© 2026 Krishnajith K | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
